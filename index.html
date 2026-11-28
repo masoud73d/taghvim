@@ -179,7 +179,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--pr) 80%, transparent);
 }
 
-/* یک خطی و جمع‌وجور شدن بخش فیلترها و قمری */
 .chips {
   background: var(--sf);
   backdrop-filter: blur(12px);
@@ -255,6 +254,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   border-radius: 20px;
   padding: 10px;
   box-shadow: var(--sh);
+  overflow: hidden;
 }
 
 .sub {
@@ -269,7 +269,15 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 5px;
+  touch-action: pan-y;
+  will-change: transform, opacity;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
   animation: fadeCal .24s cubic-bezier(.22, 1, .36, 1);
+}
+
+.grid.swiping {
+  transition: none;
+  animation: none;
 }
 
 @keyframes fadeCal {
@@ -298,7 +306,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 1px;
+  gap: 2px;
   text-align: right;
   min-width: 0;
   box-shadow: 0 1px 2px rgba(15, 30, 54, .03);
@@ -322,7 +330,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   pointer-events: none;
 }
 
-/* رفتن عدد روز کمی بالاتر و متعادل‌تر */
+/* عدد روز کمی بالاتر و مرتب */
 .day b {
   font-size: 1.12rem;
   font-weight: 800;
@@ -343,18 +351,18 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   border-color: var(--tod);
   box-shadow: inset 0 0 0 1.5px var(--tod), 0 4px 12px -4px color-mix(in srgb, var(--tod) 45%, transparent);
 }
-.day.t::after {
-  content: "امروز";
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  font-size: .52rem;
+
+/* بج «امروز» تمیز در ردیف زیر تاریخ فرعی یا کنار آن بدون هیچ همپوشانی */
+.today-badge {
+  align-self: flex-start;
+  font-size: .54rem;
   font-weight: 800;
+  line-height: 1.3;
   color: var(--tod);
-  background: color-mix(in srgb, var(--tod) 16%, var(--sf-solid));
+  background: color-mix(in srgb, var(--tod) 16%, transparent);
   padding: 0 4px;
   border-radius: 5px;
-  line-height: 1.35;
+  margin-top: 1px;
 }
 
 .day.s {
@@ -371,7 +379,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 .day.s .mi {
   opacity: .9;
 }
-.day.s::after {
+.day.s .today-badge {
   color: var(--on);
   background: rgba(255, 255, 255, .24);
 }
@@ -510,7 +518,7 @@ details[open] ~ .note {
     gap: 3.5px;
   }
   .day {
-    min-height: 50px;
+    min-height: 52px;
     padding: 3px 4px;
     border-radius: 10px;
   }
@@ -519,10 +527,8 @@ details[open] ~ .note {
     line-height: 1.02;
     margin-top: 0;
   }
-  .day.t::after {
-    font-size: .48rem;
-    top: 2.5px;
-    left: 3px;
+  .today-badge {
+    font-size: .5rem;
     padding: 0 3px;
   }
   .mi {
@@ -732,6 +738,9 @@ function render(){
  $('#st').textContent=GM[f.gm-1]+(f.gm!=l.gm?' – '+GM[l.gm-1]:'')+' '+P(s.getUTCFullYear())+' · '+HM[f.hm-1]+(f.hm!=l.hm?' – '+HM[l.hm-1]:'')+' '+P(f.hy);
  $('#ms').value=vm;$('#ys').value=vy;
  const g=$('#g');
+ g.classList.remove('swiping');
+ g.style.transform='';
+ g.style.opacity='';
  g.style.animation='none';
  void g.offsetWidth;
  g.style.animation='';
@@ -739,9 +748,11 @@ function render(){
  const list=[];
  for(let i=0;i<len;i++){
   const dt=new Date(s.getTime()+i*864e5),x=info(dt);
-  const c=['day',x.hol?'h':'',+dt==+TODAY?'t':'',+dt==+sel?'s':''].join(' ');
+  const isTod=+dt==+TODAY;
+  const c=['day',x.hol?'h':'',isTod?'t':'',+dt==+sel?'s':''].join(' ');
   const dots=[...new Set(x.e.map(y=>y.t))].map(t=>`<span class="dot" style="background:${COL[t]}"></span>`).join('');
-  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b><span class="dots">${dots}</span></button>`;
+  const badge=isTod?'<span class="today-badge">امروز</span>':'';
+  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
   x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
  }
  g.innerHTML=h;
@@ -755,6 +766,52 @@ function detail(){
  $('#dl').innerHTML=x.e.map(y=>`<li><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل رسمی)</small>':''}</span></li>`).join('')||(x.wd==6?'<li><small>جمعه، تعطیل</small></li>':'<li class="note">مناسبتی ثبت نشده است.</li>');
 }
 function go(d){vm+=d;if(vm>12){vm=1;vy++}if(vm<1){vm=12;vy--}render()}
+
+// ژست حرکتی کشیدن انگشت روی بخش روزها: چپ -> ماه قبل، راست -> ماه بعد
+const gridEl=$('#g');
+let sx=0,sy=0,dx=0,tracking=false,moved=false;
+gridEl.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1)return;
+ sx=e.touches[0].clientX;
+ sy=e.touches[0].clientY;
+ dx=0;
+ tracking=true;
+ moved=false;
+ gridEl.classList.add('swiping');
+},{passive:true});
+
+gridEl.addEventListener('touchmove',e=>{
+ if(!tracking||e.touches.length!==1)return;
+ const cx=e.touches[0].clientX,cy=e.touches[0].clientY;
+ const diffX=cx-sx,diffY=cy-sy;
+ if(!moved){
+  if(Math.abs(diffX)<10&&Math.abs(diffY)<10)return;
+  if(Math.abs(diffY)>Math.abs(diffX)*1.2){tracking=false;gridEl.classList.remove('swiping');return;}
+  moved=true;
+ }
+ dx=diffX;
+ gridEl.style.transform=`translateX(${dx*0.35}px)`;
+ gridEl.style.opacity=String(Math.max(0.65,1-Math.abs(dx)/450));
+},{passive:true});
+
+function endSwipe(){
+ if(!tracking)return;
+ tracking=false;
+ gridEl.classList.remove('swiping');
+ const threshold=55;
+ if(moved&&Math.abs(dx)>=threshold){
+  const dir=dx<0?-1:1; // چپ (-1) -> ماه قبل، راست (+1) -> ماه بعد
+  gridEl.style.transform=`translateX(${dir*90}px)`;
+  gridEl.style.opacity='0';
+  setTimeout(()=>go(dir),120);
+ }else{
+  gridEl.style.transform='';
+  gridEl.style.opacity='';
+ }
+}
+gridEl.addEventListener('touchend',endSwipe);
+gridEl.addEventListener('touchcancel',endSwipe);
+
 $('#ms').innerHTML=PM.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 $('#today').onclick=()=>{[vy,vm]=parts(fj,TODAY);sel=TODAY;render()};
@@ -762,7 +819,11 @@ $('#ms').onchange=e=>{vm=+e.target.value;render()};
 $('#ys').onchange=e=>{const v=+e.target.value;if(v>=1300&&v<=1500){vy=v;render()}};
 $('#off').onchange=e=>{off=+e.target.value;render()};
 $('#chips').addEventListener('change',e=>{if(e.target.dataset.t){flt[e.target.dataset.t]=e.target.checked?1:0;render()}});
-$('#g').onclick=e=>{const b=e.target.closest('.day[data-i]');if(b){sel=new Date(startOf(vy,vm).getTime()+b.dataset.i*864e5);render()}};
+$('#g').onclick=e=>{
+ if(moved){moved=false;return;}
+ const b=e.target.closest('.day[data-i]');
+ if(b){sel=new Date(startOf(vy,vm).getTime()+b.dataset.i*864e5);render();}
+};
 render();
 </script>
 </body>
