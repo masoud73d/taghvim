@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap">
 <style>
 :root {
-  --bg: #eef4f7;
-  --bg-grad: radial-gradient(circle at 12% 8%, rgba(56, 116, 232, .12), transparent 42%),
-               radial-gradient(circle at 90% 15%, rgba(20, 184, 166, .12), transparent 45%),
-               #eef4f7;
-  --sf: rgba(255, 255, 255, .86);
+  --bg: #eef4f8;
+  --bg-grad: radial-gradient(circle at 12% 8%, rgba(56, 116, 232, .14), transparent 42%),
+               radial-gradient(circle at 90% 14%, rgba(13, 148, 136, .13), transparent 45%),
+               #eef4f8;
+  --sf: rgba(255, 255, 255, .88);
   --sf-solid: #ffffff;
-  --sf-2: rgba(241, 246, 252, .9);
+  --sf-2: rgba(241, 246, 252, .92);
   --tx: #0f1e36;
   --mu: #5c6e87;
   --ln: rgba(15, 30, 54, .1);
@@ -37,9 +37,9 @@
     --bg-grad: radial-gradient(circle at 15% 10%, rgba(99, 132, 255, .16), transparent 45%),
                  radial-gradient(circle at 88% 12%, rgba(45, 212, 191, .12), transparent 45%),
                  #0b1322;
-    --sf: rgba(20, 32, 54, .82);
+    --sf: rgba(20, 32, 54, .84);
     --sf-solid: #142036;
-    --sf-2: rgba(28, 44, 74, .75);
+    --sf-2: rgba(28, 44, 74, .78);
     --tx: #edf2fa;
     --mu: #98abc7;
     --ln: rgba(255, 255, 255, .1);
@@ -60,9 +60,9 @@
   --bg-grad: radial-gradient(circle at 15% 10%, rgba(99, 132, 255, .16), transparent 45%),
                radial-gradient(circle at 88% 12%, rgba(45, 212, 191, .12), transparent 45%),
                #0b1322;
-  --sf: rgba(20, 32, 54, .82);
+  --sf: rgba(20, 32, 54, .84);
   --sf-solid: #142036;
-  --sf-2: rgba(28, 44, 74, .75);
+  --sf-2: rgba(28, 44, 74, .78);
   --tx: #edf2fa;
   --mu: #98abc7;
   --ln: rgba(255, 255, 255, .1);
@@ -83,8 +83,8 @@ html, body { margin: 0; min-height: 100%; }
 body {
   background: var(--bg-grad);
   color: var(--tx);
-  font: 400 14.5px/1.65 Vazirmatn, Tahoma, sans-serif;
-  padding: 14px;
+  font: 400 14.5px/1.6 Vazirmatn, Tahoma, sans-serif;
+  padding: 12px;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -92,7 +92,7 @@ body {
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  gap: 12px;
+  gap: 9px;
 }
 
 header {
@@ -100,8 +100,8 @@ header {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--ln);
-  border-radius: 18px;
-  padding: 10px 12px;
+  border-radius: 17px;
+  padding: 8px 10px;
   box-shadow: var(--sh-sm);
   display: flex;
   flex-wrap: wrap;
@@ -112,7 +112,7 @@ header {
 
 .ctl {
   display: flex;
-  gap: 7px;
+  gap: 6px;
   align-items: center;
   width: 100%;
   justify-content: space-between;
@@ -125,7 +125,7 @@ header {
 }
 
 input[type=number] {
-  width: 78px;
+  width: 74px;
   cursor: text;
   font-weight: 700;
   text-align: center;
@@ -137,7 +137,7 @@ button, select, input {
   background: var(--sf-2);
   border: 1px solid var(--ln);
   border-radius: 11px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   cursor: pointer;
   transition: transform .15s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
@@ -155,14 +155,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 }
 
 #prev, #next {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: 11px;
 }
 
 .pri {
@@ -170,8 +170,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   color: var(--on);
   border: none;
   font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 12px;
+  padding: 6px 13px;
+  border-radius: 11px;
   box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--pr) 70%, transparent);
 }
 .pri:hover {
@@ -179,53 +179,72 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--pr) 80%, transparent);
 }
 
+/* یک خطی و جمع‌وجور شدن بخش فیلترها و قمری */
 .chips {
   background: var(--sf);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--ln);
-  border-radius: 16px;
-  padding: 8px 12px;
+  border-radius: 15px;
+  padding: 6px 8px;
   box-shadow: var(--sh-sm);
   display: flex;
-  gap: 8px 14px;
-  flex-wrap: wrap;
-  font-size: .84rem;
+  gap: 5px;
+  flex-wrap: nowrap;
+  font-size: .75rem;
   justify-content: space-between;
   align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.chips::-webkit-scrollbar { display: none; }
 
 .chips label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
-  padding: 3px 8px;
+  padding: 3px 6px;
   border-radius: 999px;
   background: var(--sf-2);
   border: 1px solid transparent;
-  transition: border-color .2s ease, background-color .2s ease;
+  transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
   user-select: none;
+  white-space: nowrap;
+  flex: none;
+}
+.chips label:hover {
+  transform: translateY(-1px);
+  background: var(--sf-solid);
 }
 .chips label:has(input:checked) {
-  border-color: var(--ln);
+  border-color: color-mix(in srgb, var(--pr) 25%, var(--ln));
   background: var(--sf-solid);
 }
 .chips input[type="checkbox"] {
   accent-color: var(--pr);
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   margin: 0;
+  padding: 0;
   cursor: pointer;
+  flex: none;
+}
+#off {
+  padding: 3px 6px;
+  font-size: .74rem;
+  font-weight: 700;
+  border-radius: 9px;
+  flex: none;
+  white-space: nowrap;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
   flex: none;
-  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 18%, transparent);
 }
 
 .cal {
@@ -233,29 +252,28 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--ln);
-  border-radius: 22px;
-  padding: 12px;
+  border-radius: 20px;
+  padding: 10px;
   box-shadow: var(--sh);
 }
 
 .sub {
   text-align: center;
   color: var(--mu);
-  font-size: .82rem;
-  font-weight: 600;
-  margin: 2px 0 10px;
-  letter-spacing: .1px;
+  font-size: .8rem;
+  font-weight: 700;
+  margin: 1px 0 7px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  animation: fadeCal .26s cubic-bezier(.22, 1, .36, 1);
+  gap: 5px;
+  animation: fadeCal .24s cubic-bezier(.22, 1, .36, 1);
 }
 
 @keyframes fadeCal {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -263,8 +281,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   text-align: center;
   font-weight: 700;
   color: var(--mu);
-  font-size: .78rem;
-  padding: 4px 0 6px;
+  font-size: .76rem;
+  padding: 2px 0 4px;
 }
 .wd:last-child {
   color: var(--hol);
@@ -272,14 +290,15 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 
 .day {
   position: relative;
-  min-height: 62px;
+  min-height: 58px;
   border: 1px solid var(--ln);
-  border-radius: 13px;
+  border-radius: 12px;
   background: var(--sf-solid);
-  padding: 5px 6px;
+  padding: 4px 5px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 1px;
   text-align: right;
   min-width: 0;
   box-shadow: 0 1px 2px rgba(15, 30, 54, .03);
@@ -291,7 +310,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 
 .day:not(.e):hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--pr) 42%, var(--ln));
+  border-color: color-mix(in srgb, var(--pr) 45%, var(--ln));
   box-shadow: var(--sh-sm);
   z-index: 1;
 }
@@ -303,15 +322,17 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   pointer-events: none;
 }
 
+/* رفتن عدد روز کمی بالاتر و متعادل‌تر */
 .day b {
   font-size: 1.12rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.05;
+  margin-top: 1px;
   color: var(--tx);
 }
 
 .day.h {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--hol) 11%, var(--sf-solid)), color-mix(in srgb, var(--hol) 4%, var(--sf-solid)));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--hol) 12%, var(--sf-solid)), color-mix(in srgb, var(--hol) 4%, var(--sf-solid)));
   border-color: color-mix(in srgb, var(--hol) 26%, var(--ln));
 }
 .day.h b {
@@ -325,15 +346,15 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 .day.t::after {
   content: "امروز";
   position: absolute;
-  top: 5px;
-  left: 5px;
-  font-size: .56rem;
+  top: 3px;
+  left: 4px;
+  font-size: .52rem;
   font-weight: 800;
   color: var(--tod);
-  background: color-mix(in srgb, var(--tod) 15%, transparent);
+  background: color-mix(in srgb, var(--tod) 16%, var(--sf-solid));
   padding: 0 4px;
   border-radius: 5px;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 .day.s {
@@ -352,32 +373,32 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
 }
 .day.s::after {
   color: var(--on);
-  background: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .24);
 }
 .day.s .dots .dot {
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9);
 }
 
 .mi {
   display: flex;
   justify-content: space-between;
-  font-size: .64rem;
+  font-size: .62rem;
   font-weight: 600;
   color: var(--mu);
   direction: ltr;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .dots {
+  margin-top: auto;
   display: flex;
-  gap: 4px;
+  gap: 3.5px;
   align-items: center;
-  min-height: 8px;
+  min-height: 7px;
 }
 .dots .dot {
-  width: 7px;
-  height: 7px;
-  box-shadow: none;
+  width: 6.5px;
+  height: 6.5px;
 }
 
 .panel {
@@ -385,22 +406,22 @@ button:focus-visible, select:focus-visible, input:focus-visible, .day:focus-visi
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--ln);
-  border-radius: 18px;
-  padding: 12px 15px;
+  border-radius: 17px;
+  padding: 10px 14px;
   box-shadow: var(--sh-sm);
 }
 
 .panel h2 {
-  margin: 0 0 3px;
-  font-size: 1.05rem;
+  margin: 0 0 2px;
+  font-size: 1.02rem;
   font-weight: 800;
   color: var(--pr);
 }
 
 .panel p {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--mu);
-  font-size: .82rem;
+  font-size: .8rem;
   font-weight: 600;
 }
 
@@ -409,7 +430,7 @@ ul {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 
 li {
@@ -445,7 +466,7 @@ li i {
 }
 
 #dl {
-  max-height: 112px;
+  max-height: 104px;
   overflow: auto;
 }
 
@@ -457,8 +478,8 @@ summary {
 }
 
 details ul {
-  margin-top: 10px;
-  max-height: 220px;
+  margin-top: 8px;
+  max-height: 210px;
   overflow: auto;
 }
 
@@ -477,28 +498,30 @@ details[open] ~ .note {
     font-size: 13.5px;
   }
   .app {
-    gap: 8px;
+    gap: 7px;
   }
   header, .chips, .cal, .panel {
-    border-radius: 15px;
+    border-radius: 14px;
   }
   .cal {
-    padding: 8px;
+    padding: 7px;
   }
   .grid {
-    gap: 4px;
+    gap: 3.5px;
   }
   .day {
     min-height: 50px;
-    padding: 4px;
+    padding: 3px 4px;
     border-radius: 10px;
   }
   .day b {
-    font-size: 1rem;
+    font-size: 1.02rem;
+    line-height: 1.02;
+    margin-top: 0;
   }
   .day.t::after {
-    font-size: .5rem;
-    top: 3px;
+    font-size: .48rem;
+    top: 2.5px;
     left: 3px;
     padding: 0 3px;
   }
@@ -506,14 +529,35 @@ details[open] ~ .note {
     font-size: .56rem;
   }
   .dots .dot {
-    width: 6px;
-    height: 6px;
+    width: 5.5px;
+    height: 5.5px;
   }
   input[type=number] {
-    width: 66px;
+    width: 64px;
   }
   select, input, button {
-    padding: 5px 8px;
+    padding: 4px 7px;
+  }
+  .chips {
+    gap: 3px;
+    padding: 5px 6px;
+    font-size: .68rem;
+  }
+  .chips label {
+    gap: 3px;
+    padding: 2px 5px;
+  }
+  .chips input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+  }
+  #off {
+    padding: 2px 5px;
+    font-size: .68rem;
   }
 }
 </style>
@@ -530,9 +574,9 @@ details[open] ~ .note {
 </div>
 </header>
 <div class="chips" id="chips">
-<label><input type="checkbox" data-t="n" checked><span class="dot" style="background:var(--n);color:var(--n)"></span>ملی و ایرانی</label>
-<label><input type="checkbox" data-t="r" checked><span class="dot" style="background:var(--r);color:var(--r)"></span>مذهبی</label>
-<label><input type="checkbox" data-t="w" checked><span class="dot" style="background:var(--w);color:var(--w)"></span>جهانی</label>
+<label><input type="checkbox" data-t="n" checked><span class="dot" style="background:var(--n)"></span>ملی و ایرانی</label>
+<label><input type="checkbox" data-t="r" checked><span class="dot" style="background:var(--r)"></span>مذهبی</label>
+<label><input type="checkbox" data-t="w" checked><span class="dot" style="background:var(--w)"></span>جهانی</label>
 <select id="off" title="تنظیم تاریخ قمری"><option value="-1">قمری ۱−</option><option value="0" selected>قمری ±۰</option><option value="1">قمری ۱+</option></select>
 </div>
 <section class="cal">
@@ -696,9 +740,9 @@ function render(){
  for(let i=0;i<len;i++){
   const dt=new Date(s.getTime()+i*864e5),x=info(dt);
   const c=['day',x.hol?'h':'',+dt==+TODAY?'t':'',+dt==+sel?'s':''].join(' ');
-  const dots=[...new Set(x.e.map(y=>y.t))].map(t=>`<span class="dot" style="background:${COL[t]};color:${COL[t]}"></span>`).join('');
+  const dots=[...new Set(x.e.map(y=>y.t))].map(t=>`<span class="dot" style="background:${COL[t]}"></span>`).join('');
   h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b><span class="dots">${dots}</span></button>`;
-  x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]};color:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
+  x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
  }
  g.innerHTML=h;
  $('#ml').innerHTML=list.join('')||'<li>مناسبتی با فیلتر انتخابی نیست.</li>';
@@ -708,7 +752,7 @@ function detail(){
  const x=info(sel);
  $('#dh').textContent=WD[x.wd]+' '+P(x.jd)+' '+PM[x.jm-1]+' '+P(x.jy);
  $('#dd').textContent=x.gd+' '+GM[x.gm-1]+' '+sel.getUTCFullYear()+' · '+P(x.hd)+' '+HM[x.hm-1]+' '+P(x.hy);
- $('#dl').innerHTML=x.e.map(y=>`<li><span class="dot" style="background:${COL[y.t]};color:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل رسمی)</small>':''}</span></li>`).join('')||(x.wd==6?'<li><small>جمعه، تعطیل</small></li>':'<li class="note">مناسبتی ثبت نشده است.</li>');
+ $('#dl').innerHTML=x.e.map(y=>`<li><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل رسمی)</small>':''}</span></li>`).join('')||(x.wd==6?'<li><small>جمعه، تعطیل</small></li>':'<li class="note">مناسبتی ثبت نشده است.</li>');
 }
 function go(d){vm+=d;if(vm>12){vm=1;vy++}if(vm<1){vm=12;vy--}render()}
 $('#ms').innerHTML=PM.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
