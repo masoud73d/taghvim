@@ -222,6 +222,14 @@ details[open] summary{color:var(--pr)}
  .day{min-height:53px;padding:4px 3px}
  .mi{font-size:.5rem}
 }
+/* Android calendar notification toggle */
+.notification-row{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-height:35px}
+.notification-row[hidden]{display:none!important}
+.notification-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:6px 15px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;background:rgba(255,255,255,.14);font:800 .76rem Vazirmatn,system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 16px -12px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.notification-toggle[aria-pressed="true"]{color:#193a78;background:linear-gradient(135deg,#fff 0%,#dcecff 100%);border-color:rgba(255,255,255,.8)}
+.notification-toggle:active{transform:scale(.98)}
+@media(max-width:560px){.notification-row{min-height:30px}.notification-toggle{min-height:30px;padding:4px 11px;font-size:.68rem}}
+
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
@@ -410,6 +418,9 @@ header .pri{
 <input id="ys" type="number" min="1300" max="1500" aria-label="سال">
 <button id="next" aria-label="ماه بعد">›</button>
 <button id="today" class="pri">امروز</button>
+</div>
+<div class="notification-row" id="notification-row" hidden>
+<button class="notification-toggle" id="notification-toggle" type="button" aria-pressed="false">🔔 نمایش در نوتیفیکیشن‌بار</button>
 </div>
 </header>
 <div class="chips" id="chips">
@@ -678,6 +689,38 @@ let savedTheme='light';
 try{savedTheme=localStorage.getItem('taghvim-theme')==='dark'?'dark':'light'}catch(e){}
 applyTheme(savedTheme);
 themeButton.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+// Native Android notification bridge: keep the toggle hidden outside the Library app.
+function refreshCalendarNotificationToggle(){
+ const row=$('#notification-row'),button=$('#notification-toggle');
+ if(!row||!button)return;
+ try{
+  if(!window.AndroidApp||typeof AndroidApp.isCalendarDateNotificationEnabled!=='function'||typeof AndroidApp.setCalendarDateNotificationEnabled!=='function'){
+   row.hidden=true;return;
+  }
+  row.hidden=false;
+  const enabled=!!AndroidApp.isCalendarDateNotificationEnabled();
+  button.setAttribute('aria-pressed',String(enabled));
+  button.textContent=enabled?'✓ نمایش در نوتیفیکیشن‌بار روشن است':'🔔 نمایش در نوتیفیکیشن‌بار';
+ }catch(error){row.hidden=true;}
+}
+window.refreshCalendarNotificationToggle=refreshCalendarNotificationToggle;
+$('#notification-toggle').addEventListener('click',()=>{
+ try{
+  const enabled=!!AndroidApp.isCalendarDateNotificationEnabled();
+  if(enabled){
+   AndroidApp.setCalendarDateNotificationEnabled(false);
+   refreshCalendarNotificationToggle();
+  }else{
+   const activated=AndroidApp.setCalendarDateNotificationEnabled(true);
+   if(activated)refreshCalendarNotificationToggle();
+   else $('#notification-toggle').textContent='اجازهٔ اعلان را تأیید کنید';
+  }
+ }catch(error){
+  $('#notification-toggle').textContent='اعلان در دسترس نیست';
+ }
+});
+refreshCalendarNotificationToggle();
 
 render();
 </script>
