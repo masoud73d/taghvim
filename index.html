@@ -40,6 +40,37 @@
  --n:#52d5bf;--r:#f4bd63;--w:#c0a0ff;--hol:#ff829b;--tod:#f3c15f;
  --sh:0 18px 48px -20px rgba(0,0,0,.7);--sh-sm:0 8px 24px -14px rgba(0,0,0,.5);
 }
+/* Restore the calendar's structural layout; visual styling must not replace layout rules */
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{
+ font-family:Vazirmatn,system-ui,sans-serif;
+ color:var(--tx);background:var(--bg-grad);
+ line-height:1.55;
+}
+.app{display:flex;flex-direction:column;width:100%;margin:0 auto}
+header .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.chips label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cal{width:100%}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ direction:rtl;
+ align-items:stretch;
+}
+.wd{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
+.day{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:100%;min-width:0;text-align:center;cursor:pointer;
+}
+.day.e{visibility:hidden;pointer-events:none}
+.panel{width:100%}
+.panel h2{margin-top:0}
+.panel p{margin-top:0}
+#dl,#ml{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.note{font-size:.76rem;color:var(--mu);line-height:1.8}
+
 body{padding:14px;background-attachment:fixed;font-size:14px}
 .app{max-width:900px;gap:12px}
 header{
