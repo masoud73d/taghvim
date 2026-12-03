@@ -566,6 +566,184 @@ details[open] ~ .note {
     font-size: .68rem;
   }
 }
+
+/* Premium Android-inspired visual refresh */
+:root {
+  --bg:#edf2ff;
+  --bg-grad:
+    radial-gradient(ellipse at 8% 0%,rgba(103,80,220,.19),transparent 38%),
+    radial-gradient(ellipse at 100% 24%,rgba(28,166,190,.15),transparent 38%),
+    linear-gradient(160deg,#f5f7ff 0%,#edf3fb 48%,#f7f4ff 100%);
+  --sf:rgba(255,255,255,.82);
+  --sf-solid:#fff;
+  --sf-2:rgba(242,246,255,.96);
+  --tx:#18233e;
+  --mu:#697795;
+  --ln:rgba(69,83,133,.12);
+  --pr:#5b55d9;
+  --pr-2:#8870ef;
+  --on:#fff;
+  --n:#159b88;
+  --r:#d88b22;
+  --w:#8a62dc;
+  --hol:#dc5472;
+  --tod:#e6a52b;
+  --sh:0 18px 48px -22px rgba(48,55,105,.28),0 5px 16px rgba(48,55,105,.06);
+  --sh-sm:0 8px 24px -15px rgba(48,55,105,.24),0 2px 8px rgba(48,55,105,.04);
+}
+@media (prefers-color-scheme:dark) {
+ :root:not([data-theme="light"]) {
+  --bg:#090f20;
+  --bg-grad:radial-gradient(ellipse at 8% 0%,rgba(105,83,225,.2),transparent 40%),radial-gradient(ellipse at 100% 25%,rgba(25,154,178,.12),transparent 40%),linear-gradient(160deg,#0b1224,#101a30 60%,#17152b);
+  --sf:rgba(23,32,55,.86);--sf-solid:#1a2742;--sf-2:rgba(34,46,74,.9);
+  --tx:#f0f3ff;--mu:#a4b0ce;--ln:rgba(207,218,255,.11);
+  --pr:#a69bff;--pr-2:#7b9cff;--on:#10152b;
+  --n:#52d5bf;--r:#f4bd63;--w:#c0a0ff;--hol:#ff829b;--tod:#f3c15f;
+  --sh:0 18px 48px -20px rgba(0,0,0,.7);--sh-sm:0 8px 24px -14px rgba(0,0,0,.5);
+ }
+}
+:root[data-theme="dark"] {
+ --bg:#090f20;
+ --bg-grad:radial-gradient(ellipse at 8% 0%,rgba(105,83,225,.2),transparent 40%),radial-gradient(ellipse at 100% 25%,rgba(25,154,178,.12),transparent 40%),linear-gradient(160deg,#0b1224,#101a30 60%,#17152b);
+ --sf:rgba(23,32,55,.86);--sf-solid:#1a2742;--sf-2:rgba(34,46,74,.9);
+ --tx:#f0f3ff;--mu:#a4b0ce;--ln:rgba(207,218,255,.11);
+ --pr:#a69bff;--pr-2:#7b9cff;--on:#10152b;
+ --n:#52d5bf;--r:#f4bd63;--w:#c0a0ff;--hol:#ff829b;--tod:#f3c15f;
+ --sh:0 18px 48px -20px rgba(0,0,0,.7);--sh-sm:0 8px 24px -14px rgba(0,0,0,.5);
+}
+body{padding:14px;background-attachment:fixed;font-size:14px}
+.app{max-width:900px;gap:12px}
+header{
+ position:relative;overflow:hidden;isolation:isolate;
+ display:flex;flex-direction:column;align-items:stretch;gap:13px;
+ padding:19px 18px 14px;border:1px solid rgba(255,255,255,.22);
+ border-radius:25px;
+ background:linear-gradient(118deg,#252c63 0%,#5149a9 48%,#347c9b 100%);
+ color:#fff;box-shadow:0 18px 38px -17px rgba(48,55,135,.5);
+}
+header:before{
+ content:"تقویم شمسی";
+ display:block;font-size:1.32rem;font-weight:800;letter-spacing:-.4px;
+ line-height:1.35;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.12);
+}
+header:after{
+ content:"همه تاریخ‌ها، در یک نگاه";
+ position:absolute;top:24px;left:18px;color:rgba(255,255,255,.72);
+ font-size:.72rem;font-weight:600;letter-spacing:.1px;
+}
+header:before,header:after{z-index:0}
+header:after{
+ background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);
+ width:150px;height:110px;display:flex;align-items:center;justify-content:center;
+ border-radius:50%;pointer-events:none;
+}
+.ctl{position:relative;z-index:1;gap:8px}
+button,select,input{border-radius:14px;min-height:40px}
+header button,header select,header input{
+ color:#fff;background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+header select option{color:#18233e;background:#fff}
+header button:hover,header select:hover{background:rgba(255,255,255,.23);border-color:rgba(255,255,255,.42)}
+#prev,#next{width:40px;height:40px;font-size:1.35rem;border-radius:13px}
+.ctl select{font-size:.92rem;font-weight:800}
+input[type=number]{width:76px;font-weight:800}
+.pri{background:linear-gradient(135deg,#fff,#e7e8ff);color:#403b91;border:0;box-shadow:0 7px 18px -8px rgba(0,0,0,.5);font-weight:800;padding:7px 17px}
+.pri:hover{background:#fff;filter:none}
+.chips{
+ border-radius:18px;padding:9px 10px;gap:7px;
+ background:var(--sf);border:1px solid var(--ln);
+ box-shadow:var(--sh-sm);backdrop-filter:blur(20px);
+}
+.chips label{padding:6px 10px;border-radius:999px;font-weight:700;font-size:.73rem}
+.chips label:has(input:checked){box-shadow:0 3px 12px rgba(57,73,135,.08);border-color:color-mix(in srgb,var(--pr) 30%,var(--ln))}
+.chips input[type=checkbox]{width:14px;height:14px}
+#off{min-height:32px;border-radius:11px;font-weight:800;background:var(--sf-2)}
+.cal{
+ border-radius:25px;padding:17px 15px 15px;
+ background:var(--sf);border:1px solid var(--ln);
+ box-shadow:var(--sh);backdrop-filter:blur(22px);
+}
+.sub{
+ display:inline-flex;width:fit-content;max-width:100%;margin:0 auto 13px;
+ padding:7px 16px;border-radius:999px;
+ color:var(--pr);background:color-mix(in srgb,var(--pr) 9%,var(--sf-solid));
+ border:1px solid color-mix(in srgb,var(--pr) 16%,var(--ln));
+ font-size:.78rem;font-weight:800;letter-spacing:.1px;
+}
+.grid{gap:7px}
+.wd{font-size:.78rem;padding:4px 0 7px;font-weight:800;color:var(--mu)}
+.wd:last-child{color:var(--hol)}
+.day{
+ min-height:67px;padding:7px 7px 6px;border-radius:16px;
+ background:linear-gradient(155deg,var(--sf-solid),color-mix(in srgb,var(--sf-2) 72%,var(--sf-solid)));
+ border:1px solid var(--ln);box-shadow:0 3px 10px rgba(45,58,103,.035);
+ gap:4px;
+}
+.day b{font-size:1.23rem;line-height:1.1;font-weight:800}
+.mi{font-size:.65rem;opacity:.78;font-weight:700}
+.dots{min-height:8px;gap:4px}
+.dots .dot{width:7px;height:7px;box-shadow:0 0 0 2px color-mix(in srgb,var(--sf-solid) 88%,transparent)}
+.day.h{background:linear-gradient(145deg,color-mix(in srgb,var(--hol) 13%,var(--sf-solid)),color-mix(in srgb,var(--hol) 5%,var(--sf-solid)));border-color:color-mix(in srgb,var(--hol) 28%,var(--ln))}
+.day.t{border:1.5px solid var(--tod);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tod) 40%,transparent),0 5px 14px -8px var(--tod)}
+.day.s{
+ background:linear-gradient(145deg,#5d56db 0%,#7866e7 55%,#458eb0 100%);
+ border:1px solid rgba(255,255,255,.22);color:#fff;
+ box-shadow:0 12px 25px -10px rgba(87,79,202,.72),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.day.s b,.day.s .mi{color:#fff}
+.today-badge{font-size:.56rem;padding:2px 6px;border-radius:999px;font-weight:800}
+.panel{
+ border-radius:21px;padding:15px 17px;
+ background:var(--sf);border:1px solid var(--ln);
+ box-shadow:var(--sh-sm);backdrop-filter:blur(18px);
+}
+.panel h2{font-size:1.08rem;color:var(--pr);margin-bottom:4px}
+.panel p{font-size:.82rem;margin-bottom:9px}
+li{padding:8px 10px;border-radius:13px;align-items:center;min-height:36px;background:var(--sf-2)}
+li .dot{width:8px;height:8px;margin-top:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 8%,transparent)}
+li i{font-weight:800}
+details.panel{transition:border-color .2s ease}
+summary{padding:2px 0;font-size:.92rem}
+details[open] summary{color:var(--pr)}
+#dl{max-height:150px}
+@media(max-width:560px){
+ body{padding:9px;font-size:13.5px}
+ .app{gap:9px}
+ header{border-radius:22px;padding:16px 13px 12px;gap:11px}
+ header:before{font-size:1.2rem}
+ header:after{top:19px;left:8px;font-size:.65rem;width:126px;height:90px}
+ .ctl{gap:5px}
+ #prev,#next{width:35px;height:38px;min-width:35px}
+ .ctl select{font-size:.82rem;padding:4px 5px}
+ input[type=number]{width:61px;min-width:55px;padding:4px 3px}
+ .pri{padding:5px 10px;white-space:nowrap}
+ .chips{padding:7px 7px;gap:4px}
+ .chips label{font-size:.66rem;padding:5px 6px;gap:3px}
+ .chips input[type=checkbox]{width:12px;height:12px}
+ #off{font-size:.66rem;padding:3px 5px}
+ .cal{padding:12px 8px 10px;border-radius:21px}
+ .grid{gap:4px}
+ .wd{font-size:.68rem;padding:3px 0 6px}
+ .day{min-height:57px;padding:5px 4px;border-radius:12px;gap:3px}
+ .day b{font-size:1.08rem}
+ .mi{font-size:.55rem}
+ .dots .dot{width:5.5px;height:5.5px}
+ .today-badge{font-size:.48rem;padding:1px 4px}
+ .panel{padding:12px 13px;border-radius:18px}
+ .panel h2{font-size:1rem}
+}
+@media(max-width:370px){
+ .chips label{font-size:.61rem;padding:4px}
+ .chips{gap:3px}
+ .day{min-height:53px;padding:4px 3px}
+ .mi{font-size:.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
