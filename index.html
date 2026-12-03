@@ -54,11 +54,31 @@ header .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:cente
 .chips label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .cal{width:100%}
 .grid{
- display:grid;
- grid-template-columns:repeat(7,minmax(0,1fr));
+ display:flex !important;
+ flex-direction:column;
+ width:100%;
+ gap:7px;
+}
+.weekdays,.days-grid{
+ display:grid !important;
+ grid-template-columns:repeat(7,minmax(0,1fr)) !important;
  direction:rtl;
  align-items:stretch;
+ width:100%;
+ gap:7px;
 }
+.weekdays{margin-bottom:0}
+.days-grid{grid-auto-flow:row}
+.mi{
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ direction:ltr;
+ unicode-bidi:isolate;
+}
+.mi span{direction:ltr;unicode-bidi:isolate}
 .wd{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}
 .day{
  display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -133,6 +153,7 @@ input[type=number]{width:76px;font-weight:800}
  font-size:.78rem;font-weight:800;letter-spacing:.1px;
 }
 .grid{gap:7px}
+.weekdays,.days-grid{gap:7px}
 .wd{font-size:.78rem;padding:4px 0 7px;font-weight:800;color:var(--mu)}
 .wd:last-child{color:var(--hol)}
 .day{
@@ -185,6 +206,7 @@ details[open] summary{color:var(--pr)}
  #off{font-size:.66rem;padding:3px 5px}
  .cal{padding:12px 8px 10px;border-radius:21px}
  .grid{gap:4px}
+ .weekdays,.days-grid{gap:4px}
  .wd{font-size:.68rem;padding:3px 0 6px}
  .day{min-height:57px;padding:5px 4px;border-radius:12px;gap:3px}
  .day b{font-size:1.08rem}
@@ -437,7 +459,7 @@ function render(){
  g.style.animation='none';
  void g.offsetWidth;
  g.style.animation='';
- let h=WD.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day e"></div>'.repeat(f.wd);
+ let h='<div class="weekdays">'+WD.map(w=>`<div class="wd">${w}</div>`).join('')+'</div><div class="days-grid">'+'<div class="day e"></div>'.repeat(f.wd);
  const list=[];
  for(let i=0;i<len;i++){
   const dt=new Date(s.getTime()+i*864e5),x=info(dt);
@@ -448,6 +470,7 @@ function render(){
   h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
   x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
  }
+ h+='</div>';
  g.innerHTML=h;
  $('#ml').innerHTML=list.join('')||'<li>مناسبتی با فیلتر انتخابی نیست.</li>';
  detail();
