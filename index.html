@@ -315,6 +315,89 @@ header .ctl{position:relative !important;z-index:3 !important}
 @media(max-width:560px) and (max-height:650px){
  .day{min-height:34px !important}
 }
+
+/* Premium Android home-screen calendar widget header */
+header{
+ position:relative !important;
+ overflow:hidden !important;
+ isolation:isolate !important;
+ min-height:0;
+ padding:17px 18px 13px !important;
+ gap:13px !important;
+ border:1px solid rgba(255,255,255,.30) !important;
+ border-radius:27px !important;
+ background:
+   radial-gradient(ellipse at 8% 0%,rgba(139,214,255,.34),transparent 42%),
+   radial-gradient(ellipse at 94% 100%,rgba(112,91,255,.42),transparent 48%),
+   linear-gradient(125deg,#142c68 0%,#3159a8 46%,#287d9a 100%) !important;
+ box-shadow:0 20px 42px -18px rgba(27,65,142,.58),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+header:before{
+ content:"▦  تقویم شمسی\A تاریخ‌ها، با نگاهی تازه" !important;
+ display:block !important;
+ position:relative !important;
+ z-index:2 !important;
+ align-self:flex-start;
+ padding:2px 0 3px !important;
+ color:#fff !important;
+ font-size:1.28rem !important;
+ font-weight:800 !important;
+ line-height:1.75 !important;
+ letter-spacing:-.35px !important;
+ white-space:pre-line !important;
+ text-shadow:0 2px 14px rgba(4,17,54,.22) !important;
+}
+header:after{
+ content:"" !important;
+ display:block !important;
+ position:absolute !important;
+ z-index:0 !important;
+ top:-58px !important;
+ left:-38px !important;
+ width:235px !important;
+ height:235px !important;
+ border-radius:50% !important;
+ background:
+   radial-gradient(circle at 48% 48%,rgba(255,255,255,.22) 0 1px,transparent 2px),
+   radial-gradient(circle at 50% 50%,rgba(255,255,255,.12) 0 34%,transparent 35%),
+   radial-gradient(circle at 50% 50%,rgba(133,222,255,.22) 0 52%,transparent 53%) !important;
+ border:1px solid rgba(255,255,255,.12) !important;
+ box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025) !important;
+ pointer-events:none !important;
+}
+header .ctl{position:relative !important;z-index:3 !important;justify-content:flex-start !important}
+header button,header select,header input{
+ border-color:rgba(255,255,255,.25) !important;
+ background:rgba(255,255,255,.15) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 14px -10px rgba(0,0,0,.4) !important;
+ backdrop-filter:blur(16px) !important;
+ -webkit-backdrop-filter:blur(16px) !important;
+}
+header button:hover,header select:hover{background:rgba(255,255,255,.24) !important}
+header .pri{
+ color:#193a78 !important;
+ background:linear-gradient(135deg,#fff 0%,#dcecff 100%) !important;
+ border:1px solid rgba(255,255,255,.72) !important;
+ box-shadow:0 7px 18px -8px rgba(5,20,60,.55),inset 0 1px 0 #fff !important;
+}
+#theme-toggle{
+ top:15px !important;
+ left:16px !important;
+ background:rgba(8,25,70,.20) !important;
+ border-color:rgba(255,255,255,.25) !important;
+}
+@media(max-width:560px){
+ header{
+  padding:12px 12px 10px !important;
+  gap:9px !important;
+  border-radius:21px !important;
+ }
+ header:before{font-size:1.05rem !important;line-height:1.65 !important}
+ header:after{top:-48px !important;left:-42px !important;width:170px !important;height:170px !important}
+ #theme-toggle{top:10px !important;left:10px !important}
+ header .ctl{justify-content:center !important}
+}
+
 </style>
 </head>
 <body>
