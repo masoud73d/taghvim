@@ -212,6 +212,21 @@ header .ctl{position:relative;z-index:2}
  #theme-toggle{top:12px;left:12px;min-height:31px;padding:4px 9px;font-size:.68rem}
 }
 
+
+/* Definitive removal of the stray header subtitle overlay */
+header:after{
+ content:none !important;
+ display:none !important;
+}
+header:before{
+ content:"تقویم شمسی" !important;
+ display:block !important;
+ position:relative !important;
+ z-index:2 !important;
+}
+header .ctl{position:relative !important;z-index:3 !important}
+#theme-toggle{z-index:4 !important}
+
 </style>
 </head>
 <body>
