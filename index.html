@@ -453,13 +453,15 @@ function render(){
  $('#st').textContent=GM[f.gm-1]+(f.gm!=l.gm?' – '+GM[l.gm-1]:'')+' '+P(s.getUTCFullYear())+' · '+HM[f.hm-1]+(f.hm!=l.hm?' – '+HM[l.hm-1]:'')+' '+P(f.hy);
  $('#ms').value=vm;$('#ys').value=vy;
  const g=$('#g');
+ g.style.cssText='display:flex;flex-direction:column;gap:7px;width:100%;min-width:0';
  g.classList.remove('swiping');
  g.style.transform='';
  g.style.opacity='';
  g.style.animation='none';
  void g.offsetWidth;
  g.style.animation='';
- let h='<div class="weekdays">'+WD.map(w=>`<div class="wd">${w}</div>`).join('')+'</div><div class="days-grid">'+'<div class="day e"></div>'.repeat(f.wd);
+ const rowStyle='display:grid;grid-template-columns:repeat(7,minmax(0,1fr));direction:rtl;align-items:stretch;width:100%;min-width:0;gap:4px';
+ let h='<div class="weekdays" style="'+rowStyle+'">'+WD.map(w=>`<div class="wd" style="display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;white-space:nowrap">${w}</div>`).join('')+'</div><div class="days-grid" style="'+rowStyle+'">'+'<div class="day e" style="visibility:hidden;pointer-events:none;min-width:0"></div>'.repeat(f.wd);
  const list=[];
  for(let i=0;i<len;i++){
   const dt=new Date(s.getTime()+i*864e5),x=info(dt);
@@ -467,7 +469,7 @@ function render(){
   const c=['day',x.hol?'h':'',isTod?'t':'',+dt==+sel?'s':''].join(' ');
   const dots=[...new Set(x.e.map(y=>y.t))].map(t=>`<span class="dot" style="background:${COL[t]}"></span>`).join('');
   const badge=isTod?'<span class="today-badge">امروز</span>':'';
-  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
+  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;box-sizing:border-box"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
   x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
  }
  h+='</div>';
