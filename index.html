@@ -600,7 +600,7 @@ function render(){
   const c=['day',x.hol?'h':'',isTod?'t':'',+dt==+sel?'s':''].join(' ');
   const dots=[...new Set(x.e.map(y=>y.t))].map(t=>`<span class="dot" style="background:${COL[t]}"></span>`).join('');
   const badge=isTod?'<span class="today-badge">امروز</span>':'';
-  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;box-sizing:border-box"><span class="mi"><span>${x.gd}</span><span>${x.hd}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
+  h+=`<button class="${c}" data-i="${i}" aria-label="${P(x.jd)} ${PM[vm-1]}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;box-sizing:border-box"><span class="mi"><span>${x.gd}</span><span>${P(x.hd)}</span></span><b>${P(x.jd)}</b>${badge}<span class="dots">${dots}</span></button>`;
   x.e.forEach(y=>list.push(`<li><i>${P(x.jd)}</i><span class="dot" style="background:${COL[y.t]}"></span><span>${y.n} ${y.h?'<small>(تعطیل)</small>':''}</span></li>`));
  }
  h+='</div>';
