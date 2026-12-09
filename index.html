@@ -409,6 +409,35 @@ header .pri{
 }
 
 </style>
+
+<style id="library-unified-dropdown-theme">
+/* Library unified themed dropdowns — visual standard based on Physics & Electronics */
+:root{--lib-dd-accent:var(--accent-cyan,var(--primary-color,var(--primary,#3987df)));--lib-dd-border:rgba(30,90,150,.22);--lib-dd-surface:rgba(255,255,255,.88)}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab){
+  -webkit-appearance:none!important;appearance:none!important;min-height:42px;border:1px solid var(--lib-dd-border)!important;border-radius:14px!important;
+  padding:10px 14px 10px 38px!important;background-color:var(--lib-dd-surface)!important;color:inherit!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 5px 16px rgba(20,40,70,.07)!important;
+  backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);
+  font:inherit;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;cursor:pointer
+}
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab):focus,
+select:not([hidden]):not([aria-hidden="true"]):not(.hidden):not([class~="hidden"]):not(.category-select):not(#mobileCategorySelect):not(.cat-tab):hover{
+  border-color:color-mix(in srgb,var(--lib-dd-accent) 62%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--lib-dd-accent) 13%,transparent),0 8px 22px rgba(20,40,70,.10)!important;outline:none!important
+}
+select:not([hidden]):not([aria-hidden="true"]) option{background:#fff;color:#20242c}
+.dark select:not([hidden]):not([aria-hidden="true"]) option,body.dark select:not([hidden]):not([aria-hidden="true"]) option,[data-theme="dark"] select:not([hidden]):not([aria-hidden="true"]) option{background:#242426;color:#f2f2f7}
+#categoryDropdownTrigger,#categoryMenuToggle,#hubCategoryMenuToggle,[aria-haspopup="listbox"]{
+  border-radius:14px!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.09);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease
+}
+#categoryDropdownMenu,#categoryMenuPanel,#hubCategoryMenuPanel,[role="listbox"]{
+  border-radius:14px!important;border:1px solid rgba(120,150,190,.22)!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;overflow-x:hidden
+}
+@media(prefers-reduced-motion:reduce){select,#categoryDropdownTrigger,#categoryMenuToggle,#hubCategoryMenuToggle{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
